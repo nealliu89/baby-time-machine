@@ -1,0 +1,470 @@
+/* ============================================================
+   Time Machine - 时光机 · 年视图（全年 12 月总览）
+   ============================================================ */
+
+.floating-corner-tools {
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  z-index: 62;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#ytm-year-toggle,
+#tm-setup-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border-soft, rgba(214, 194, 184, 0.58));
+  background: rgba(255, 253, 249, 0.84);
+  color: var(--ink-primary, #352b29);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(226, 210, 200, 0.92), 0 10px 22px -10px rgba(154, 118, 96, 0.35);
+  backdrop-filter: blur(14px) saturate(1.15);
+  -webkit-backdrop-filter: blur(14px) saturate(1.15);
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    background 0.22s ease;
+  user-select: none;
+}
+
+#tm-setup-toggle {
+  width: 38px;
+  padding: 0;
+  position: relative;
+}
+
+#ytm-year-toggle:hover,
+#tm-setup-toggle:hover {
+  transform: translateY(-1px);
+  color: var(--cyber-pink, #ff3e9d);
+  border-color: rgba(255, 62, 157, 0.4);
+  box-shadow: 0 4px 0 rgba(226, 210, 200, 0.92), 0 14px 26px -10px rgba(255, 62, 157, 0.35);
+}
+
+#ytm-year-toggle:active,
+#tm-setup-toggle:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+#ytm-year-toggle svg,
+#tm-setup-toggle svg {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 auto;
+}
+
+.tm-setup-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cyber-pink);
+  box-shadow: 0 0 8px var(--cyber-pink);
+}
+
+.tm-setup-dot.is-connected {
+  background: var(--cyber-lime-deep);
+  box-shadow: 0 0 8px var(--cyber-lime-glow);
+}
+
+#ytm-year-toggle.is-active {
+  background: linear-gradient(135deg, #ff3e9d 0%, #ff7ab8 100%);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 4px 14px -4px rgba(255, 62, 157, 0.6), 0 3px 0 #d63384;
+}
+
+#ytm-year-toggle.is-active:hover {
+  color: #fff;
+}
+
+/* ---------- Fullscreen Year View Overlay ---------- */
+#ytm-year-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  padding: 24px clamp(16px, 3vw, 44px) 26px;
+  background:
+    radial-gradient(circle at 86% 10%, rgba(255, 62, 157, 0.13), transparent 42%),
+    radial-gradient(circle at 10% 88%, rgba(180, 244, 41, 0.18), transparent 44%),
+    rgba(252, 248, 242, 0.8);
+  backdrop-filter: blur(24px) saturate(1.12);
+  -webkit-backdrop-filter: blur(24px) saturate(1.12);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.34s ease, visibility 0s linear 0.34s;
+}
+
+#ytm-year-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.34s ease, visibility 0s;
+}
+
+body.ytm-year-open .stage-viewport {
+  transform: scale(0.945);
+}
+
+.ytm-year-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  padding-left: 168px;
+  flex: 0 0 auto;
+}
+
+.ytm-year-title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-right: auto;
+}
+
+.ytm-year-title {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 3vw, 38px);
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1;
+  margin: 0;
+}
+
+.ytm-year-sub {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  font-weight: 600;
+}
+
+.ytm-nav-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ytm-keycap {
+  min-width: 36px;
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 12px;
+  border: 1px solid var(--border-soft);
+  background: rgba(255, 253, 249, 0.92);
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 rgba(226, 210, 200, 0.92);
+  transition: transform 0.18s ease, color 0.18s ease, border-color 0.18s ease;
+}
+
+.ytm-keycap:hover {
+  color: var(--cyber-pink);
+  border-color: rgba(255, 62, 157, 0.35);
+  transform: translateY(-1px);
+}
+
+.ytm-year-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: linear-gradient(135deg, #ff3e9d 0%, #ff7ab8 100%);
+  color: #fff;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px -6px rgba(255, 62, 157, 0.6);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ytm-year-close:hover {
+  transform: translateY(-1px);
+}
+
+.ytm-year-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 4px 6px 18px 2px;
+  scrollbar-width: thin;
+  scrollbar-color: #e2c9bd transparent;
+}
+
+.ytm-year-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(244px, 1fr));
+  gap: 16px;
+  max-width: 1520px;
+  margin: 0 auto;
+}
+
+.ytm-month-card {
+  background: var(--surface-chassis);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 18px 40px -24px rgba(148, 108, 98, 0.35), 0 6px 16px -12px rgba(255, 62, 157, 0.2);
+  padding: 14px 14px 12px;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 285px;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease, border-color 0.24s ease;
+}
+
+.ytm-month-card:hover {
+  transform: translateY(-3px);
+  border-color: #e9b7cd;
+}
+
+.ytm-month-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding: 0 2px;
+}
+
+.ytm-month-name {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+  text-align: left;
+  transition: color 0.18s ease;
+}
+
+.ytm-month-name:hover {
+  color: var(--cyber-pink);
+}
+
+.ytm-month-count {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.ytm-week-row,
+.ytm-days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 3px;
+}
+
+.ytm-week-row {
+  margin-bottom: 4px;
+}
+
+.ytm-week-row span {
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  padding: 2px 0;
+}
+
+.ytm-cell {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 9px;
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.55);
+  padding: 0;
+  overflow: hidden;
+  cursor: default;
+  font-family: var(--font-body);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+button.ytm-cell {
+  cursor: pointer;
+}
+
+button.ytm-cell:hover {
+  transform: scale(1.12);
+  z-index: 2;
+  border-color: var(--cyber-pink);
+  box-shadow: 0 8px 18px -8px rgba(255, 62, 157, 0.52);
+}
+
+.ytm-cell-num {
+  position: absolute;
+  top: 3px;
+  left: 5px;
+  z-index: 2;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-secondary);
+}
+
+.ytm-cell img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ytm-cell.has-media .ytm-cell-num {
+  color: #fff;
+  text-shadow: 0 1px 4px rgba(60, 30, 30, 0.75);
+}
+
+.ytm-cell.has-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(40, 20, 20, 0.22) 0%, transparent 38%);
+  pointer-events: none;
+}
+
+.ytm-video-badge {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  z-index: 2;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(40, 24, 28, 0.58);
+  color: #fff;
+  font-size: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ytm-cell.is-video {
+  background: linear-gradient(135deg, #4a3b46 0%, #8a5f73 55%, #c98aa6 100%);
+}
+
+.ytm-cell.is-unsupported {
+  background: linear-gradient(135deg, #f3e3da 0%, #e2cbbf 100%);
+}
+
+.ytm-file-tag {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #9a7660;
+}
+
+.ytm-msg-dot {
+  position: absolute;
+  left: 50%;
+  bottom: 3px;
+  transform: translateX(-50%);
+  z-index: 2;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--cyber-lime-deep);
+  box-shadow: 0 0 6px var(--cyber-lime-glow);
+}
+
+.ytm-cell.is-today {
+  border-color: var(--cyber-pink);
+  box-shadow: inset 0 0 0 1px var(--cyber-pink), 0 0 10px -2px var(--cyber-pink-glow);
+}
+
+.ytm-cell.is-today .ytm-cell-num {
+  color: var(--cyber-pink);
+}
+
+.ytm-cell.has-media.is-today .ytm-cell-num {
+  color: #fff;
+}
+
+.ytm-month-loading {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 72px 0;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.ytm-year-hint {
+  margin: 12px auto 0;
+  text-align: center;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-weight: 600;
+  background: rgba(255, 253, 249, 0.76);
+  border: 1px solid var(--border-soft);
+  border-radius: 999px;
+  padding: 7px 16px;
+}
+
+@media (max-width: 900px) {
+  .ytm-year-header {
+    padding-left: 0;
+    margin-top: 48px;
+  }
+}
+
+@media (max-width: 720px) {
+  .floating-corner-tools {
+    top: 10px;
+    left: 10px;
+    gap: 6px;
+  }
+
+  #ytm-year-toggle {
+    height: 34px;
+    padding: 0 12px;
+    font-size: 12px;
+  }
+
+  #tm-setup-toggle {
+    width: 34px;
+    height: 34px;
+  }
+
+  #ytm-year-overlay {
+    padding: 16px 12px 18px;
+  }
+
+  .ytm-year-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 11px;
+  }
+}

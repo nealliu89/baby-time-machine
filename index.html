@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Time Machine - 时光机</title>
+    <link rel="icon" type="image/png" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/icon-512.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Quicksand:wght@500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body data-barba="wrapper">
+    <!-- Three.js Juicy 3D Blurred Particle Bokeh Background -->
+    <canvas id="three-bg" aria-hidden="true"></canvas>
+
+    <!-- Warm-white cyber atmosphere veil with electric pink & grass-green glow -->
+    <div class="ambient-veil" aria-hidden="true"></div>
+
+    <!-- Full-screen juicy burst FX overlay -->
+    <div id="global-fx-layer" class="global-fx-layer" aria-hidden="true"></div>
+
+    <!-- Animated Multi-Strand Gradient Neural Connections Canvas -->
+    <canvas id="neural-links-canvas" class="neural-links-canvas" aria-hidden="true"></canvas>
+
+    <!-- Top-Left Floating Quick Actions (Year View + Folder/Schedule Setup) -->
+    <div class="floating-corner-tools" id="floating-corner-tools">
+      <button id="ytm-year-toggle" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1.6"></rect>
+          <rect x="14" y="3" width="7" height="7" rx="1.6"></rect>
+          <rect x="3" y="14" width="7" height="7" rx="1.6"></rect>
+          <rect x="14" y="14" width="7" height="7" rx="1.6"></rect>
+        </svg>
+        <span class="ytm-toggle-label">年视图</span>
+      </button>
+
+      <button id="tm-setup-toggle" type="button" title="连接宝宝照片文件夹 / 每日自动更新设置" aria-label="文件夹与自动更新设置">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7a2 2 0 0 1 2-2h4.2l2 2H19a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"></path>
+        </svg>
+        <span class="tm-setup-dot" id="tm-setup-dot" aria-hidden="true"></span>
+      </button>
+    </div>
+
+    <!-- Single-Viewport Immersive 3D Stage -->
+    <main class="stage-viewport" id="stage-viewport">
+      <!-- CENTERED 3D INTERACTIVE CALENDAR DESK -->
+      <section class="desk-hover-zone" id="desk-hover-zone" aria-label="Time Machine 3D 交互日历台">
+        <div class="desk-perspective" id="desk-perspective">
+          <div class="desk-chassis" id="desk-chassis">
+            <!-- Cyber Corner Brackets -->
+            <span class="chassis-bracket tl" aria-hidden="true"></span>
+            <span class="chassis-bracket tr" aria-hidden="true"></span>
+            <span class="chassis-bracket bl" aria-hidden="true"></span>
+            <span class="chassis-bracket br" aria-hidden="true"></span>
+
+            <!-- Physical Top Acrylic Binding & Neon Cyber LED Spine -->
+            <div class="desk-spine">
+              <div class="spine-rings" aria-hidden="true">
+                <span class="binder-ring"></span>
+                <span class="binder-ring"></span>
+                <span class="binder-ring"></span>
+                <span class="binder-ring"></span>
+              </div>
+              <div class="spine-led-bar" id="spine-led-bar"></div>
+              <div class="spine-badge">
+                <img class="spine-logo-icon" src="/icons/icon.svg" alt="" aria-hidden="true" />
+                <span class="live-pulse" aria-hidden="true"></span>
+                <span>Time Machine - 时光机</span>
+              </div>
+            </div>
+
+            <!-- Calendar Header Controls -->
+            <div class="desk-header">
+              <div class="month-display">
+                <span class="month-year-label" id="year-label">2026</span>
+                <h1 class="month-title" id="month-label">DECEMBER · 十二月</h1>
+              </div>
+
+              <div class="month-nav">
+                <button id="prev-month-btn" class="nav-keycap" type="button" aria-label="上个月">‹</button>
+                <button id="today-btn" class="nav-keycap nav-keycap--today" type="button">今天</button>
+                <button id="next-month-btn" class="nav-keycap" type="button" aria-label="下个月">›</button>
+              </div>
+            </div>
+
+            <!-- Weekday Header -->
+            <div class="weekday-row" aria-hidden="true">
+              <span>SUN</span>
+              <span>MON</span>
+              <span>TUE</span>
+              <span>WED</span>
+              <span>THU</span>
+              <span>FRI</span>
+              <span>SAT</span>
+            </div>
+
+            <!-- Photo-Slot Date Grid -->
+            <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="日历日期格"></div>
+
+            <!-- Physical 3D Stand Base Lip -->
+            <div class="desk-stand-lip" aria-hidden="true"></div>
+          </div>
+          <div class="desk-cast-shadow" id="desk-cast-shadow" aria-hidden="true"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT POP-OUT PHOTO + 1-LINE MESSAGE WINDOW (Hidden by default; ONLY 2 elements!) -->
+      <aside class="fx-drawer" id="fx-drawer" aria-label="日期照片与留言窗口" aria-hidden="true">
+        <div class="photo-panel" id="photo-panel">
+          <!-- Discreet mobile-only close button so touch devices can close easily -->
+          <button id="mobile-close-drawer" class="mobile-close-drawer" type="button" aria-label="关闭窗口">✕</button>
+
+          <!-- 1. Photo / Video Content Frame -->
+          <div class="photo-frame" id="photo-frame" data-aos="zoom-in">
+            <div class="viewport-scanlines" aria-hidden="true"></div>
+            <div class="viewport-corner tl" aria-hidden="true"></div>
+            <div class="viewport-corner tr" aria-hidden="true"></div>
+            <div class="viewport-corner bl" aria-hidden="true"></div>
+            <div class="viewport-corner br" aria-hidden="true"></div>
+
+            <!-- Subtle ambient JS engine FX stage inside empty photo slot -->
+            <div id="fx-stage" class="fx-stage" data-barba="container" data-barba-namespace="photo-stage"></div>
+
+            <!-- Real photo/video layer -->
+            <div class="photo-media-layer" id="photo-media-layer"></div>
+
+            <!-- Minimal translucent date watermark inside photo corner -->
+            <div class="photo-date-stamp" id="photo-date-stamp">2026 · 12 · 29</div>
+          </div>
+
+          <!-- 2. Single-Line Message Board -->
+          <div class="message-bar" id="message-bar" data-aos="fade-up" data-aos-delay="90">
+            <span class="message-dot" aria-hidden="true"></span>
+            <input
+              id="message-input"
+              class="message-input"
+              type="text"
+              maxlength="200"
+              autocomplete="off"
+              aria-label="当日留言板"
+              placeholder="在这里留下一句关于这一天的记忆…"
+            />
+          </div>
+        </div>
+      </aside>
+    </main>
+
+    <!-- First-Run / Settings Modal for Connecting Baby's Local Photo Folder -->
+    <div class="tm-setup-backdrop" id="tm-setup-backdrop" aria-hidden="true">
+      <div class="tm-setup-card" role="dialog" aria-modal="true" aria-labelledby="tm-setup-title">
+        <div class="tm-setup-head">
+          <img class="tm-setup-logo" src="/icons/icon.svg" alt="Time Machine Logo" />
+          <div class="tm-setup-titles">
+            <h2 id="tm-setup-title">Time Machine - 时光机</h2>
+            <p>连接本地宝宝照片与视频文件夹，自动点亮每一天</p>
+          </div>
+          <button id="tm-setup-close" class="tm-setup-close" type="button" aria-label="关闭">✕</button>
+        </div>
+
+        <div class="tm-setup-body">
+          <label class="tm-field-label" for="tm-folder-input">宝宝照片文件夹路径</label>
+          <div class="tm-folder-row">
+            <input
+              id="tm-folder-input"
+              class="tm-input"
+              type="text"
+              placeholder="例如：/Users/you/Pictures/BabyPhotos 或 D:\Photos\Baby"
+            />
+            <button id="tm-pick-folder-btn" class="tm-btn tm-btn--primary" type="button">选择文件夹</button>
+          </div>
+
+          <div class="tm-two-col">
+            <div class="tm-field">
+              <label class="tm-field-label" for="tm-birth-input">起始过滤日期（可选，如宝宝生日）</label>
+              <input id="tm-birth-input" class="tm-input" type="date" />
+            </div>
+            <div class="tm-field tm-toggle-field">
+              <label class="tm-field-label">每晚 00:00 自动精选更新</label>
+              <label class="tm-switch">
+                <input id="tm-daily-toggle" type="checkbox" checked />
+                <span class="tm-switch-track"></span>
+                <span class="tm-switch-text">自动挑图 + 宝宝语气留言</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="tm-status-box" id="tm-status-box">
+            正在检测本地连接状态…
+          </div>
+        </div>
+
+        <div class="tm-setup-footer">
+          <button id="tm-run-daily-btn" class="tm-btn tm-btn--lime" type="button">立即精选今日素材</button>
+          <button id="tm-save-config-btn" class="tm-btn tm-btn--pink" type="button">保存并连接</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+/**
+ * 12 JavaScript Animation & Interactive Engines Registry (De-personalized)
+ * Palette: Warm-White Cozy Cyberpunk + Bright Hot-Pink (#FF3E9D) & Bright Grass-Green (#A6EE26 / #C8F526)
+ */
+
+export const ENGINES = [
+  {
+    id: 'three',
+    name: 'Three.js',
+    badge: 'THREE.JS',
+    role: '3D 粒子虚化与全息晶体',
+    title: '3D 全息霓虹晶体 & 粒子景深波',
+    accent: '#FF3E9D',
+    accentSoft: 'rgba(255, 62, 157, 0.16)',
+    accentGlow: 'rgba(255, 62, 157, 0.44)',
+  },
+  {
+    id: 'p5',
+    name: 'p5.js',
+    badge: 'P5.JS',
+    role: '生成艺术花瓣与涟漪场',
+    title: 'p5.js 亮粉青柠生成艺术涟漪',
+    accent: '#FF4FA7',
+    accentSoft: 'rgba(255, 79, 167, 0.18)',
+    accentGlow: 'rgba(255, 79, 167, 0.44)',
+  },
+  {
+    id: 'gsap',
+    name: 'GSAP',
+    badge: 'GSAP',
+    role: '3D 日历格波浪编排与星环',
+    title: 'GSAP 网格涟漪 & 全息星环编排',
+    accent: '#98C700',
+    accentSoft: 'rgba(200, 245, 38, 0.24)',
+    accentGlow: 'rgba(200, 245, 38, 0.55)',
+  },
+  {
+    id: 'matter',
+    name: 'Matter.js',
+    badge: 'MATTER.JS',
+    role: '2D 软萌物理胶囊与星体碰撞',
+    title: '暖白赛博物理糖果沙盒',
+    accent: '#3EDAC4',
+    accentSoft: 'rgba(62, 218, 196, 0.18)',
+    accentGlow: 'rgba(62, 218, 196, 0.44)',
+  },
+  {
+    id: 'paper',
+    name: 'Paper.js',
+    badge: 'PAPER.JS',
+    role: '矢量贝塞尔丝带与流体光环',
+    title: 'Paper.js 全息粉绿贝塞尔光带',
+    accent: '#B292FF',
+    accentSoft: 'rgba(178, 146, 255, 0.18)',
+    accentGlow: 'rgba(178, 146, 255, 0.44)',
+  },
+  {
+    id: 'lottie',
+    name: 'Lottie',
+    badge: 'LOTTIE',
+    role: '矢量微动效全息星核徽章',
+    title: 'Lottie 暖光全息星核动画',
+    accent: '#FF6B9E',
+    accentSoft: 'rgba(255, 107, 158, 0.18)',
+    accentGlow: 'rgba(255, 107, 158, 0.44)',
+  },
+  {
+    id: 'typed',
+    name: 'Typed.js',
+    badge: 'TYPED.JS',
+    role: '暖调赛博终端打字机诗签',
+    title: 'Typed.js 奶油终端手账打字机',
+    accent: '#FF8A5B',
+    accentSoft: 'rgba(255, 138, 91, 0.18)',
+    accentGlow: 'rgba(255, 138, 91, 0.44)',
+  },
+  {
+    id: 'motion',
+    name: 'Motion',
+    badge: 'MOTION',
+    role: '弹簧物理按键矩阵微交互',
+    title: 'Motion One 弹簧果冻键帽阵列',
+    accent: '#FF3E9D',
+    accentSoft: 'rgba(255, 62, 157, 0.16)',
+    accentGlow: 'rgba(255, 62, 157, 0.44)',
+  },
+  {
+    id: 'theatre',
+    name: 'Theatre.js',
+    badge: 'THEATRE.JS',
+    role: '时间轴关键帧全息星盘编排',
+    title: 'Theatre.js 序列帧全息星盘',
+    accent: '#98C700',
+    accentSoft: 'rgba(200, 245, 38, 0.24)',
+    accentGlow: 'rgba(200, 245, 38, 0.54)',
+  },
+  {
+    id: 'swiper',
+    name: 'Swiper',
+    badge: 'SWIPER',
+    role: '3D 叠卡全息通行证滑动台',
+    title: 'Swiper 3D 卡片堆叠画廊',
+    accent: '#3EDAC4',
+    accentSoft: 'rgba(62, 218, 196, 0.18)',
+    accentGlow: 'rgba(62, 218, 196, 0.44)',
+  },
+  {
+    id: 'barba',
+    name: 'Barba.js',
+    badge: 'BARBA.JS',
+    role: '无刷新全息场景转场编排',
+    title: 'Barba.js 暖光幕布转场过渡',
+    accent: '#FF4FA7',
+    accentSoft: 'rgba(255, 79, 167, 0.18)',
+    accentGlow: 'rgba(255, 79, 167, 0.44)',
+  },
+  {
+    id: 'aos',
+    name: 'AOS',
+    badge: 'AOS',
+    role: '分向渐入层叠卡片揭示',
+    title: 'AOS 多维分向入场动效矩阵',
+    accent: '#8DB800',
+    accentSoft: 'rgba(200, 245, 38, 0.24)',
+    accentGlow: 'rgba(200, 245, 38, 0.52)',
+  },
+];
+
+export function getEngineForDay(dayNumber) {
+  const index = (dayNumber - 1) % ENGINES.length;
+  const variant = Math.floor((dayNumber - 1) / ENGINES.length) + 1;
+  return {
+    engine: ENGINES[index],
+    engineIndex: index,
+    variant,
+    presetCode: `FX-${String(dayNumber).padStart(2, '0')}·V${variant}`,
+  };
+}

@@ -1,0 +1,44 @@
+name: CI — Build, Syntax & Privacy Guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install frontend dependencies & verify Vite build
+        run: |
+          npm ci --ignore-scripts || npm install --ignore-scripts
+          npm run build
+
+      - name: Verify Node.js server syntax
+        run: |
+          node --check server/index.js
+          node --check server/daily-trigger.js
+
+      - name: Verify Python curation script syntax
+        run: |
+          python3 -m py_compile curation/paths.py curation/analyze.py curation/incremental_scan.py curation/apply_daily_picks.py curation/auto_daily_update.py curation/make_sheets.py
+
+      - name: Privacy & De-personalization Guard
+        run: |
+          if [ -f server/config.json ] || [ -f server/data/metadata.json ]; then
+            echo "ERROR: Personal config.json or metadata.json must never be committed!"
+            exit 1
+          fi
+          if grep -rnI --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist -i "kiwi" .; then
+            echo "ERROR: Personal nickname found in repository!"
+            exit 1
+          fi
+          echo "Privacy guard passed."

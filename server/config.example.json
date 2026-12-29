@@ -1,0 +1,10 @@
+{
+  "mediaDir": "",
+  "port": 3001,
+  "host": "127.0.0.1",
+  "birthDate": "",
+  "dailyAutoUpdate": true,
+  "dailyUpdateHour": 0,
+  "dailyUpdateMinute": 0,
+  "comment": "复制为 server/config.json 或在网页首次打开时直接点击选择宝宝照片文件夹。mediaDir 为照片/视频文件夹绝对路径；host=127.0.0.1 仅本机访问，0.0.0.0 支持同局域网手机访问。"
+}

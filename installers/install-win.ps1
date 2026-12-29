@@ -1,13 +1,13 @@
 ﻿# ============================================================================
 # Time Machine - 时光机 · Windows 一键安装脚本 (PowerShell)
 # 用法：
-#   irm https://raw.githubusercontent.com/<YOUR_GITHUB_USER>/time-machine/main/installers/install-win.ps1 | iex
+#   irm https://raw.githubusercontent.com/<nealliu89>/time-machine/main/installers/install-win.ps1 | iex
 # 或在仓库目录内运行：
 #   powershell -ExecutionPolicy Bypass -File installers\install-win.ps1
 # ============================================================================
 $ErrorActionPreference = 'Stop'
 
-$RepoUrl = if ($env:TM_REPO_URL) { $env:TM_REPO_URL } else { 'https://github.com/YOUR_GITHUB_USER/time-machine.git' }
+$RepoUrl = if ($env:TM_REPO_URL) { $env:TM_REPO_URL } else { 'https://github.com/nealliu89/time-machine.git' }
 $InstallDir = if ($env:TM_INSTALL_DIR) { $env:TM_INSTALL_DIR } else { Join-Path $env:USERPROFILE 'TimeMachine' }
 
 Write-Host '============================================================' -ForegroundColor Magenta

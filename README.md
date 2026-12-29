@@ -27,27 +27,27 @@
 
 ## 一键安装（macOS / Windows）
 
-> **上传到你的 GitHub 仓库后**，将下面命令中的 `YOUR_GITHUB_USER/time-machine` 替换为你的 GitHub 仓库路径即可直接分享给家人或朋友！
+> **上传到你的 GitHub 仓库后**，将下面命令中的 `nealliu89/time-machine` 替换为你的 GitHub 仓库路径即可直接分享给家人或朋友！
 
 ### 方式 A：直接交给任意 AI Agent 工具一句话安装
 支持 **Claude Code / Codex / Antigravity / WorkBuddy / DSH / Doubao Work** 等平台，详见 [`AGENT_INSTALL.md`](./AGENT_INSTALL.md)：
 
 - **macOS 用户直接复制给 AI Agent**：
-  > 请帮我安装本地照片时光机项目 `https://github.com/YOUR_GITHUB_USER/time-machine` 到 `~/TimeMachine`：运行 `installers/install-mac.sh` 生成桌面和应用程序目录的 `Time Machine.app` 图标、配置每晚 00:00 自动精选更新的 `launchd` 定时任务，并打开页面让我选择存放宝宝照片的文件夹。
+  > 请帮我安装本地照片时光机项目 `https://github.com/nealliu89/time-machine` 到 `~/TimeMachine`：运行 `installers/install-mac.sh` 生成桌面和应用程序目录的 `Time Machine.app` 图标、配置每晚 00:00 自动精选更新的 `launchd` 定时任务，并打开页面让我选择存放宝宝照片的文件夹。
 
 - **Windows 用户直接复制给 AI Agent**：
-  > 请帮我安装本地照片时光机项目 `https://github.com/YOUR_GITHUB_USER/time-machine` 到 `%USERPROFILE%\TimeMachine`：运行 `installers\install-win.ps1` 创建带图标的桌面快捷方式 `Time Machine - 时光机`、注册每晚 00:00 自动精选更新的 Windows 计划任务，并打开页面让我选择存放宝宝照片的文件夹。
+  > 请帮我安装本地照片时光机项目 `https://github.com/nealliu89/time-machine` 到 `%USERPROFILE%\TimeMachine`：运行 `installers\install-win.ps1` 创建带图标的桌面快捷方式 `Time Machine - 时光机`、注册每晚 00:00 自动精选更新的 Windows 计划任务，并打开页面让我选择存放宝宝照片的文件夹。
 
 ### 方式 B：终端一句命令安装
 
 **macOS（打开「终端」粘贴回车）：**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/YOUR_GITHUB_USER/time-machine/main/installers/install-mac.sh | bash
+curl -fsSL https://raw.githubusercontent.com/nealliu89/time-machine/main/installers/install-mac.sh | bash
 ```
 
 **Windows（打开 PowerShell 粘贴回车）：**
 ```powershell
-irm https://raw.githubusercontent.com/YOUR_GITHUB_USER/time-machine/main/installers/install-win.ps1 | iex
+irm https://raw.githubusercontent.com/nealliu89/time-machine/main/installers/install-win.ps1 | iex
 ```
 
 安装完成后会自动打开浏览器 `http://127.0.0.1:3001/`，在首次引导卡片中点击 **「选择文件夹」** 选中你的宝宝照片文件夹，即刻点亮时光机！

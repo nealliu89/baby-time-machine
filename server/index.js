@@ -18,7 +18,7 @@ const CURATION_DIR = path.join(PROJECT_ROOT, 'curation');
 const CURATION_THUMBS_DIR = path.join(CURATION_DIR, 'thumbs');
 const CURATION_INDEX_PATH = path.join(CURATION_DIR, 'index.json');
 const CURATION_LOGS_DIR = path.join(CURATION_DIR, 'logs');
-const APP_VERSION = '2.0.0';
+const APP_VERSION = '2.1.0';
 
 const PHOTO_EXTS = new Set(['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.heic', '.heif']);
 const VIDEO_EXTS = new Set(['.mp4', '.mov', '.webm', '.m4v', '.ogg']);
@@ -872,7 +872,7 @@ const server = http.createServer(async (req, res) => {
       const index = scanMediaFolder(false);
       return sendJson(res, 200, {
         ok: true,
-        service: 'time-machine-media-api',
+        service: 'baby-time-machine-media-api',
         version: APP_VERSION,
         platform: process.platform,
         mediaDir: index.mediaDir,
@@ -1075,13 +1075,13 @@ async function startServer() {
 
   const { port, mediaDir, host } = readConfig();
   server.listen(port, host, () => {
-    console.log(`[Time Machine API v${APP_VERSION}] listening on http://127.0.0.1:${port}`);
+    console.log(`[Baby Time Machine API v${APP_VERSION}] listening on http://127.0.0.1:${port}`);
     if (host === '0.0.0.0') {
       for (const item of getLanIPv4Addresses()) {
-        console.log(`[Time Machine API] LAN: http://${item.address}:${port} (${item.name})`);
+        console.log(`[Baby Time Machine API] LAN: http://${item.address}:${port} (${item.name})`);
       }
     }
-    console.log(`[Time Machine API] mediaDir: ${mediaDir || '(not configured yet)'}`);
+    console.log(`[Baby Time Machine API] mediaDir: ${mediaDir || '(not configured yet)'}`);
   });
 }
 

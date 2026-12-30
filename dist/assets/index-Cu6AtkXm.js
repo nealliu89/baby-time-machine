@@ -6474,7 +6474,7 @@ Note that it **is okay** to import '@theatre/core' multiple times. But those imp
       </div>
     `,r.appendChild(c);let l=new i$1(c.querySelector(`.typed-inner-target`),{strings:[`✦ 欢迎进入 ${o} ${String(a).padStart(2,`0`)} 暖白时光频段
 (｡･ω･｡)ﾉ♡ 这一天暂时还没有照片
-连接宝宝相册文件夹后，它会自动亮起来_`,`✧ Time Machine - 时光机 在线
+连接宝宝相册文件夹后，它会自动亮起来_`,`✧ Baby Time Machine · 时光机 在线
 > 3D 粒子虚化背景：ACTIVE
 > 每晚 00:00 自动精选同步已就绪_`],typeSpeed:32,backSpeed:16,backDelay:2200,loop:!0,cursorChar:`▌`});return()=>{l.destroy()}},motion:function({day:a}){let o=document.createElement(`div`);o.className=`fx-dom-scene`;let l=document.createElement(`div`);l.className=`motion-grid`,[`✦`,`♡`,`01`,`★`,`◈`,`☾`,`✿`,`⚡`,`◎`,`✧`,`△`,`❖`].forEach((r,o)=>{let c=document.createElement(`button`);c.type=`button`,c.className=`motion-tile`,c.textContent=o===a%12?`D${a}`:r,l.appendChild(c)}),o.appendChild(l),r.appendChild(o);let u=Array.from(l.querySelectorAll(`.motion-tile`)),f=()=>{animate(u,{scale:[.65,1.12,1],y:[14,-8,0],rotate:[-8,6,0]},{duration:.72,delay:stagger(.045),ease:[.22,1.4,.36,1]})};f();let m=c();m.length>0&&animate(m,{y:[0,-5,0]},{duration:.48,delay:stagger(.012),ease:`easeOut`});let h=r=>{let a=r.target.closest(`.motion-tile`);a&&(animate(a,{scale:[1,1.28,.92,1],rotate:[0,12,-6,0]},{duration:.5}),f())};return l.addEventListener(`click`,h),()=>{l.removeEventListener(`click`,h)}},theatre:function({day:a}){let{theatreSheet:o,theatreObj:c}=ensureTheatre(),l=document.createElement(`div`);l.className=`theatre-stage`,l.innerHTML=`
       <div class="theatre-rig">

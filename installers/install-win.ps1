@@ -1,5 +1,5 @@
 ﻿# ============================================================================
-# Time Machine - 时光机 · Windows 一键安装脚本 (PowerShell)
+# Baby Time Machine - 宝宝时光机 · Windows 一键安装脚本 (PowerShell)
 # 用法：
 #   irm https://raw.githubusercontent.com/<nealliu89>/time-machine/main/installers/install-win.ps1 | iex
 # 或在仓库目录内运行：
@@ -8,10 +8,10 @@
 $ErrorActionPreference = 'Stop'
 
 $RepoUrl = if ($env:TM_REPO_URL) { $env:TM_REPO_URL } else { 'https://github.com/nealliu89/time-machine.git' }
-$InstallDir = if ($env:TM_INSTALL_DIR) { $env:TM_INSTALL_DIR } else { Join-Path $env:USERPROFILE 'TimeMachine' }
+$InstallDir = if ($env:TM_INSTALL_DIR) { $env:TM_INSTALL_DIR } else { Join-Path $env:USERPROFILE 'BabyTimeMachine' }
 
 Write-Host '============================================================' -ForegroundColor Magenta
-Write-Host '  Time Machine - 时光机 · Windows 安装程序' -ForegroundColor Magenta
+Write-Host '  Baby Time Machine · 宝宝时光机 · Windows 安装程序' -ForegroundColor Magenta
 Write-Host '============================================================' -ForegroundColor Magenta
 
 # 1. Detect local checkout or download/clone from GitHub (works even without git!)
@@ -89,8 +89,8 @@ $iconPath = Join-Path $InstallDir 'assets\icon\time-machine.ico'
 $vbsTarget = Join-Path $InstallDir 'scripts\launch-win.vbs'
 
 $shortcutTargets = @(
-  (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Time Machine - 时光机.lnk'),
-  (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Time Machine - 时光机.lnk')
+  (Join-Path ([Environment]::GetFolderPath('Desktop')) 'Baby Time Machine.lnk'),
+  (Join-Path $env:APPDATA 'Microsoft\Windows\Start Menu\Programs\Baby Time Machine.lnk')
 )
 
 foreach ($lnkPath in $shortcutTargets) {
@@ -100,19 +100,19 @@ foreach ($lnkPath in $shortcutTargets) {
     $sc.Arguments = "`"$vbsTarget`""
     $sc.WorkingDirectory = $InstallDir
     if (Test-Path $iconPath) { $sc.IconLocation = "$iconPath,0" }
-    $sc.Description = 'Time Machine - 时光机（本地宝宝照片与视频时光日历）'
+    $sc.Description = 'Baby Time Machine · 宝宝时光机（本地宝宝照片与视频时光日历）'
     $sc.Save()
   } catch {}
 }
 
 # 4. Register Windows Task Scheduler Midnight 00:00 Auto-Update Task
-Write-Host '[4/5] 正在注册每晚 00:00 自动精选更新计划任务 (TimeMachineDailyUpdate)...'
+Write-Host '[4/5] 正在注册每晚 00:00 自动精选更新计划任务 (BabyTimeMachineDailyUpdate)...'
 try {
   $dailyPs = Join-Path $InstallDir 'scripts\run-daily-win.ps1'
   $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument "-NoProfile -ExecutionPolicy Bypass -WindowStyle Hidden -File `"$dailyPs`"" -WorkingDirectory $InstallDir
   $trigger = New-ScheduledTaskTrigger -Daily -At '00:00'
   $settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries
-  Register-ScheduledTask -TaskName 'TimeMachineDailyUpdate' -Action $action -Trigger $trigger -Settings $settings -Description 'Time Machine - 时光机每晚 00:00 自动精选照片与生成宝宝留言' -Force | Out-Null
+  Register-ScheduledTask -TaskName 'BabyTimeMachineDailyUpdate' -Action $action -Trigger $trigger -Settings $settings -Description 'Baby Time Machine 每晚 00:00 自动精选照片与生成宝宝留言' -Force | Out-Null
 } catch {
   Write-Host '    (提示：系统计划任务未注册，内置服务运行时仍会自动在 00:00 执行更新)' -ForegroundColor Yellow
 }
@@ -123,6 +123,6 @@ Write-Host '[5/5] 安装完成！正在启动 Time Machine - 时光机...'
 
 Write-Host ''
 Write-Host '✅ 安装成功！' -ForegroundColor Green
-Write-Host '   • 桌面快捷方式：Time Machine - 时光机'
+Write-Host '   • 桌面快捷方式：Baby Time Machine'
 Write-Host '   • 定时任务：每晚 00:00 自动扫描并精选 1 张新照片'
 Write-Host '   • 请在已打开的浏览器弹窗中点击「选择文件夹」连接你的宝宝照片文件夹！'

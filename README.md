@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="./assets/icon/time-machine.png" alt="Time Machine - 时光机 Logo" width="128" height="128" />
+  <img src="./assets/icon/time-machine.png" alt="Baby Time Machine Logo" width="128" height="128" />
 </p>
 
-<h1 align="center">Time Machine - 时光机</h1>
+<h1 align="center">Baby Time Machine</h1>
 
 <p align="center">
   暖白赛博朋克 3D 本地宝宝成长照片与视频时光机 · 支持 macOS / Windows · 每晚 00:00 自动精选更新
@@ -14,10 +14,34 @@
 
 ---
 
+## 界面与交互预览
+
+> 以下所有预览图与动图均采用**虚拟卡通宝宝插画**演示，仓库内不含任何真实个人照片或隐私数据。
+
+### 动态交互演示（3D 日历台悬停推近 · 照片弹出 · 右侧窗口弹出 & 多股渐变神经连线）
+
+<p align="center">
+  <img src="./docs/previews/preview-interaction.gif" alt="Baby Time Machine 交互动效演示 GIF" width="100%" />
+</p>
+
+### 核心视图一览
+
+| 3D 交互日历台（悬停照片 3D 弹出） | 右侧弹出照片窗 & 流光渐变神经连线 |
+| :---: | :---: |
+| <img src="./docs/previews/preview-desk-3d.png" alt="3D 日历台预览" width="100%" /> | <img src="./docs/previews/preview-drawer-neural.png" alt="右侧弹出窗口与神经连线预览" width="100%" /> |
+
+### 全年 12 月记忆总览（年视图）
+
+<p align="center">
+  <img src="./docs/previews/preview-year-view.png" alt="Baby Time Machine 年视图预览" width="100%" />
+</p>
+
+---
+
 ## 核心特性
 
 - **暖白可爱赛博朋克 3D 交互日历台**：奶油暖白磨砂质感搭配亮粉红（`#FF3E9D`）与亮草绿（`#B8F526`）霓虹点缀；平时以精致 3D 台历倾角悬浮，鼠标移入后顺滑推进并归正放大；内置 12 套前端动效引擎与常驻 Three.js 3D 景深虚化粒子背景。
-- **日期照片悬停 3D 弹出 + 渐变神经连线**：悬停任意日期格，格子内的照片卡会沿 Z 轴弹出；点击日期后，7 股流光渐变神经光束从该日期格连接到右侧弹出窗口，放大展示高清照片或原画视频，并配有下方一行自动保存的成长留言板。
+- **日期照片悬停 3D 弹出 + 渐变神经连线**：悬停任意日期格，格子内的照片卡会沿 Z 轴弹出；点击日期后，7 股流光渐变神经光束从该日期格连接到右侧弹出窗口，放大展示高清照片或原画视频，并配有下方一行自动保存的宝宝成长留言板。
 - **全年 12 月总览（年视图）**：左上角一键展开全年 12 个月缩略图日历墙，点击任意月份或日期即可瞬时跳转回对应日历与详情。
 - **跨平台全尺寸自适应**：原生适配 macOS / Windows、4K 宽屏、MacBook、Windows 125%/150% DPI 矮屏、分屏窗口、6 行月份、平板与手机竖屏，绝不超框、不互压。
 - **首次打开即选文件夹**：内置原生系统文件夹选择弹窗（macOS Finder / Windows 文件夹选择器），选中你本地存放宝宝照片和视频的文件夹后自动扫描点亮整本时光机。
@@ -27,16 +51,14 @@
 
 ## 一键安装（macOS / Windows）
 
-> **上传到你的 GitHub 仓库后**，将下面命令中的 `nealliu89/time-machine` 替换为你的 GitHub 仓库路径即可直接分享给家人或朋友！
-
 ### 方式 A：直接交给任意 AI Agent 工具一句话安装
 支持 **Claude Code / Codex / Antigravity / WorkBuddy / DSH / Doubao Work** 等平台，详见 [`AGENT_INSTALL.md`](./AGENT_INSTALL.md)：
 
 - **macOS 用户直接复制给 AI Agent**：
-  > 请帮我安装本地照片时光机项目 `https://github.com/nealliu89/time-machine` 到 `~/TimeMachine`：运行 `installers/install-mac.sh` 生成桌面和应用程序目录的 `Time Machine.app` 图标、配置每晚 00:00 自动精选更新的 `launchd` 定时任务，并打开页面让我选择存放宝宝照片的文件夹。
+  > 请帮我在当前 Mac 上安装并启动 `https://github.com/nealliu89/time-machine` 到 `~/BabyTimeMachine`：运行 `bash installers/install-mac.sh` 生成桌面和应用程序目录的 `Baby Time Machine.app` 图标、配置每晚 00:00 自动精选更新的 `launchd` 定时任务，并自动打开页面让我选择存放宝宝照片的文件夹。
 
 - **Windows 用户直接复制给 AI Agent**：
-  > 请帮我安装本地照片时光机项目 `https://github.com/nealliu89/time-machine` 到 `%USERPROFILE%\TimeMachine`：运行 `installers\install-win.ps1` 创建带图标的桌面快捷方式 `Time Machine - 时光机`、注册每晚 00:00 自动精选更新的 Windows 计划任务，并打开页面让我选择存放宝宝照片的文件夹。
+  > 请帮我在当前 Windows 电脑上安装并启动 `https://github.com/nealliu89/time-machine` 到 `%USERPROFILE%\BabyTimeMachine`：运行 `powershell -ExecutionPolicy Bypass -File installers\install-win.ps1` 创建带图标的桌面快捷方式 `Baby Time Machine`、注册每晚 00:00 自动精选更新的 Windows 计划任务，并自动打开页面让我选择存放宝宝照片的文件夹。
 
 ### 方式 B：终端一句命令安装
 
@@ -50,7 +72,7 @@ curl -fsSL https://raw.githubusercontent.com/nealliu89/time-machine/main/install
 irm https://raw.githubusercontent.com/nealliu89/time-machine/main/installers/install-win.ps1 | iex
 ```
 
-安装完成后会自动打开浏览器 `http://127.0.0.1:3001/`，在首次引导卡片中点击 **「选择文件夹」** 选中你的宝宝照片文件夹，即刻点亮时光机！
+安装完成后会自动打开浏览器 `http://127.0.0.1:3001/`，在首次引导卡片中点击 **「选择文件夹」** 选中你的宝宝照片文件夹，即刻点亮 **Baby Time Machine**！
 
 ---
 
@@ -79,8 +101,9 @@ irm https://raw.githubusercontent.com/nealliu89/time-machine/main/installers/ins
 ## 项目目录结构（源码 + 免编译预构建一体化）
 
 ```text
-time-machine/
+baby-time-machine/
 ├── assets/icon/                # 苹果扁平风主图标 (.png / .icns / .ico)
+├── docs/previews/              # 虚拟宝宝预览图与交互动效 GIF
 ├── public/icons/               # 网页图标与 SVG 矢量徽标
 ├── src/                        # 完整前端 Vite 源码（3D 日历、年视图、神经连线、12 引擎、首次引导）
 ├── dist/                       # 预构建静态产物（普通用户免 npm install 直接运行）
@@ -101,8 +124,8 @@ time-machine/
 ## 后续迭代升级与二次开发
 
 ### 用户安全升级（保留个人照片、配置与所有留言）
-- **macOS**：`bash ~/TimeMachine/installers/update-mac.sh`
-- **Windows**：`powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\TimeMachine\installers\update-win.ps1"`
+- **macOS**：`bash ~/BabyTimeMachine/installers/update-mac.sh`
+- **Windows**：`powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\BabyTimeMachine\installers\update-win.ps1"`
 
 ### 开发者本地调试与发版
 ```bash
@@ -125,4 +148,4 @@ npm run build    # 构建最新 dist/ 产物（提交到仓库即可让所有用
 
 ## 隐私与开源安全承诺
 
-本仓库仅包含程序框架与空模板，**绝不含任何个人照片、视频、缩略图、留言或本机绝对路径**。`.gitignore` 与 `.github/workflows/ci.yml` 均内置隐私守卫规则，确保运行数据始终只留在用户自己的电脑硬盘上。
+本仓库仅包含程序框架、空模板及虚拟插画预览图，**绝不含任何真实个人照片、视频、缩略图、留言或本机绝对路径**。`.gitignore` 与 `.github/workflows/ci.yml` 均内置隐私守卫规则，确保运行数据始终只留在用户自己的电脑硬盘上。

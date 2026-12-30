@@ -17,7 +17,7 @@ if ! command -v node >/dev/null 2>&1; then
 fi
 
 if ! command -v node >/dev/null 2>&1; then
-  osascript -e 'display dialog "未检测到 Node.js，请先前往 https://nodejs.org 安装 LTS 版本后再打开 Time Machine - 时光机。" buttons {"好"} default button "好" with icon caution with title "Time Machine - 时光机"' >/dev/null 2>&1 || true
+  osascript -e 'display dialog "未检测到 Node.js，请先前往 https://nodejs.org 安装 LTS 版本后再打开 Baby Time Machine。" buttons {"好"} default button "好" with icon caution with title "Baby Time Machine"' >/dev/null 2>&1 || true
   exit 1
 fi
 

@@ -51,7 +51,7 @@ if (-not (Test-TimeMachineServer)) {
     if (-not $node) {
       Write-LaunchLog 'ERROR: node.exe not found'
       Add-Type -AssemblyName System.Windows.Forms
-      [System.Windows.Forms.MessageBox]::Show('未检测到 Node.js，请先前往 https://nodejs.org 安装 LTS 版本后再打开 Time Machine - 时光机。', 'Time Machine - 时光机') | Out-Null
+      [System.Windows.Forms.MessageBox]::Show('未检测到 Node.js，请先前往 https://nodejs.org 安装 LTS 版本后再打开 Baby Time Machine。', 'Baby Time Machine') | Out-Null
       exit 1
     }
     $outLog = Join-Path $logDir 'server-run.out.log'

@@ -1,4 +1,4 @@
-# Time Machine - 时光机 · 每日 00:00 自动精选与 AI Agent 协同手册
+# Baby Time Machine · 每日 00:00 自动精选与 AI Agent 协同手册
 
 本文件供本地定时任务（macOS `launchd` / Windows 任务计划程序）及支持视觉看图的 AI Agent（Claude Code / Codex / Antigravity / WorkBuddy / DSH / Doubao Work 等）执行。
 

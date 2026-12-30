@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # ============================================================================
-# Time Machine - 时光机 · macOS 一键安装脚本
+# Baby Time Machine - 宝宝时光机 · macOS 一键安装脚本
 # 用法：
 #   curl -fsSL https://raw.githubusercontent.com/<nealliu89>/time-machine/main/installers/install-mac.sh | bash
 # 或在仓库目录内直接运行：
@@ -9,14 +9,14 @@
 set -euo pipefail
 
 REPO_URL="${TM_REPO_URL:-https://github.com/nealliu89/time-machine.git}"
-INSTALL_DIR="${TM_INSTALL_DIR:-${HOME}/TimeMachine}"
-APP_NAME="Time Machine.app"
+INSTALL_DIR="${TM_INSTALL_DIR:-${HOME}/BabyTimeMachine}"
+APP_NAME="Baby Time Machine.app"
 APP_DIR="${HOME}/Applications/${APP_NAME}"
 DESKTOP_LINK="${HOME}/Desktop/${APP_NAME}"
-PLIST_PATH="${HOME}/Library/LaunchAgents/com.timemachine.daily.plist"
+PLIST_PATH="${HOME}/Library/LaunchAgents/com.babytimemachine.daily.plist"
 
 echo "============================================================"
-echo "  Time Machine - 时光机 · macOS 安装程序"
+echo "  Baby Time Machine · 宝宝时光机 · macOS 安装程序"
 echo "============================================================"
 
 # 1. Detect if running inside an existing repo checkout, otherwise clone/update to ~/TimeMachine
@@ -98,21 +98,21 @@ cat > "${APP_DIR}/Contents/Info.plist" <<PLIST
   <key>CFBundleDevelopmentRegion</key>
   <string>zh_CN</string>
   <key>CFBundleDisplayName</key>
-  <string>Time Machine - 时光机</string>
+  <string>Baby Time Machine</string>
   <key>CFBundleExecutable</key>
-  <string>TimeMachine</string>
+  <string>BabyTimeMachine</string>
   <key>CFBundleIconFile</key>
   <string>AppIcon</string>
   <key>CFBundleIdentifier</key>
-  <string>com.timemachine.localapp</string>
+  <string>com.babytimemachine.localapp</string>
   <key>CFBundleInfoDictionaryVersion</key>
   <string>6.0</string>
   <key>CFBundleName</key>
-  <string>Time Machine</string>
+  <string>Baby Time Machine</string>
   <key>CFBundlePackageType</key>
   <string>APPL</string>
   <key>CFBundleShortVersionString</key>
-  <string>2.0.0</string>
+  <string>2.1.0</string>
   <key>LSMinimumSystemVersion</key>
   <string>12.0</string>
   <key>NSHighResolutionCapable</key>
@@ -121,11 +121,11 @@ cat > "${APP_DIR}/Contents/Info.plist" <<PLIST
 </plist>
 PLIST
 
-cat > "${APP_DIR}/Contents/MacOS/TimeMachine" <<LAUNCHER
+cat > "${APP_DIR}/Contents/MacOS/BabyTimeMachine" <<LAUNCHER
 #!/usr/bin/env bash
 exec "${INSTALL_DIR}/scripts/launch-mac.sh"
 LAUNCHER
-chmod +x "${APP_DIR}/Contents/MacOS/TimeMachine"
+chmod +x "${APP_DIR}/Contents/MacOS/BabyTimeMachine"
 
 # Create Desktop alias/symlink for one-click launch
 if [ -d "${HOME}/Desktop" ]; then
@@ -142,7 +142,7 @@ cat > "${PLIST_PATH}" <<LAUNCHD
 <plist version="1.0">
 <dict>
   <key>Label</key>
-  <string>com.timemachine.daily</string>
+  <string>com.babytimemachine.daily</string>
   <key>ProgramArguments</key>
   <array>
     <string>/bin/bash</string>

@@ -707,7 +707,7 @@ export function createEngineShowcase({ stageEl, globalFxEl, bokehBg, getCalendar
     const typed = new Typed(wrap.querySelector('.typed-inner-target'), {
       strings: [
         `✦ 欢迎进入 ${monthShort} ${String(day).padStart(2, '0')} 暖白时光频段\n(｡･ω･｡)ﾉ♡ 这一天暂时还没有照片\n连接宝宝相册文件夹后，它会自动亮起来_`,
-        `✧ Time Machine - 时光机 在线\n> 3D 粒子虚化背景：ACTIVE\n> 每晚 00:00 自动精选同步已就绪_`,
+        `✧ Baby Time Machine · 时光机 在线\n> 3D 粒子虚化背景：ACTIVE\n> 每晚 00:00 自动精选同步已就绪_`,
       ],
       typeSpeed: 32,
       backSpeed: 16,

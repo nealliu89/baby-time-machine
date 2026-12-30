@@ -5,147 +5,152 @@
 <h1 align="center">Baby Time Machine</h1>
 
 <p align="center">
-  暖白赛博朋克 3D 本地宝宝成长照片与视频时光机 · 支持 macOS / Windows · 每晚 00:00 自动精选更新
+  <strong>Warm-White Cozy Cyberpunk 3D Local Photo & Video Time Machine for Your Little One</strong><br/>
+  暖白赛博朋克 3D 本地宝宝成长照片与视频时光机 · macOS & Windows · Automatic 00:00 Daily Curation
 </p>
 
 <p align="center">
-  <strong>100% 本地隐私优先 · 不上传云端 · 一句命令安装 · 自动生成桌面 App / 快捷方式</strong>
+  <strong>English</strong> · <a href="./README.zh-CN.md"><strong>简体中文</strong></a> · <a href="./AGENT_INSTALL.md"><strong>AI Agent One-Sentence Install</strong></a>
+</p>
+
+<p align="center">
+  <code>100% Local-First Privacy</code> · <code>Zero Cloud Upload</code> · <code>One-Command Install</code> · <code>Native Desktop App & Shortcut</code>
 </p>
 
 ---
 
-## 界面与交互预览
+## Previews
 
-> 以下所有预览图与动图均采用**虚拟卡通宝宝插画**演示，仓库内不含任何真实个人照片或隐私数据。
+> All preview screenshots and animations below use **virtual 3D cartoon baby illustrations**. No real personal photos, videos, or private metadata are included in this repository.
 
-### 动态交互演示（3D 日历台悬停推近 · 照片弹出 · 右侧窗口弹出 & 多股渐变神经连线）
+### Live Interaction Demo (3D Desk Hover Zoom · Photo Card Pop-Out · Right Drawer & Flowing Neural Links)
 
 <p align="center">
-  <img src="./docs/previews/preview-interaction.gif" alt="Baby Time Machine 交互动效演示 GIF" width="100%" />
+  <img src="./docs/previews/preview-interaction.gif" alt="Baby Time Machine Interactive Demo GIF" width="100%" />
 </p>
 
-### 核心视图一览
+### Core Views
 
-| 3D 交互日历台（悬停照片 3D 弹出） | 右侧弹出照片窗 & 流光渐变神经连线 |
+| 3D Interactive Calendar Desk (3D Hover Pop-Out) | Pop-Out Photo Window & Gradient Neural Connections |
 | :---: | :---: |
-| <img src="./docs/previews/preview-desk-3d.png" alt="3D 日历台预览" width="100%" /> | <img src="./docs/previews/preview-drawer-neural.png" alt="右侧弹出窗口与神经连线预览" width="100%" /> |
+| <img src="./docs/previews/preview-desk-3d.png" alt="3D Calendar Desk Preview" width="100%" /> | <img src="./docs/previews/preview-drawer-neural.png" alt="Pop-Out Photo Drawer and Neural Links Preview" width="100%" /> |
 
-### 全年 12 月记忆总览（年视图）
+### Full-Year 12-Month Overview (Year View)
 
 <p align="center">
-  <img src="./docs/previews/preview-year-view.png" alt="Baby Time Machine 年视图预览" width="100%" />
+  <img src="./docs/previews/preview-year-view.png" alt="Baby Time Machine Year View Preview" width="100%" />
 </p>
 
 ---
 
-## 核心特性
+## Highlights
 
-- **暖白可爱赛博朋克 3D 交互日历台**：奶油暖白磨砂质感搭配亮粉红（`#FF3E9D`）与亮草绿（`#B8F526`）霓虹点缀；平时以精致 3D 台历倾角悬浮，鼠标移入后顺滑推进并归正放大；内置 12 套前端动效引擎与常驻 Three.js 3D 景深虚化粒子背景。
-- **日期照片悬停 3D 弹出 + 渐变神经连线**：悬停任意日期格，格子内的照片卡会沿 Z 轴弹出；点击日期后，7 股流光渐变神经光束从该日期格连接到右侧弹出窗口，放大展示高清照片或原画视频，并配有下方一行自动保存的宝宝成长留言板。
-- **全年 12 月总览（年视图）**：左上角一键展开全年 12 个月缩略图日历墙，点击任意月份或日期即可瞬时跳转回对应日历与详情。
-- **跨平台全尺寸自适应**：原生适配 macOS / Windows、4K 宽屏、MacBook、Windows 125%/150% DPI 矮屏、分屏窗口、6 行月份、平板与手机竖屏，绝不超框、不互压。
-- **首次打开即选文件夹**：内置原生系统文件夹选择弹窗（macOS Finder / Windows 文件夹选择器），选中你本地存放宝宝照片和视频的文件夹后自动扫描点亮整本时光机。
-- **每晚 00:00 自动精选 + 宝宝第一人称留言**：安装器自动注册系统级午夜定时任务（macOS `launchd` / Windows 任务计划程序），每日自动扫描新增本地照片、连拍去重评分、挑选当日精选并生成温柔的小宝贝第一人称留言（绝不覆盖你在网页里亲手写的留言，绝不改动原始文件）。
+- **Warm-White Cute Cyberpunk 3D Desk Calendar**: Creamy frosted-porcelain 3D tabletop chassis accented with bright hot pink (`#FF3E9D`) and electric grass green (`#B8F526`). Rests as a tilted miniature 3D desk calendar when idle, smoothly pushes forward and flattens to 0° on hover, powered by an always-on Three.js blurred 3D bokeh particle backdrop and 12 integrated JS animation engines.
+- **3D Hover Photo Pop-Out & Flowing Neural Strands**: Hovering any date lifts its photo card forward in 3D; clicking a date launches 7 animated multi-stop gradient neural fibers connecting the tile to the popped-out right window, displaying the full-resolution photo or streamable video alongside a single-line persistent baby memory note.
+- **Annual 12-Month Overview (Year View)**: One click in the top-left opens a full-year thumbnail calendar wall; click any month or day to jump straight back to that moment.
+- **Cross-Platform & All-Viewport Responsive**: Carefully tuned for macOS & Windows across 4K monitors, MacBooks, high-DPI 125%/150% laptops, split-screen windows, 6-row months, tablets, and mobile portrait screens—zero cell overflow or drawer overlap.
+- **Native Folder Picker on First Launch**: Built-in OS folder dialog (macOS Finder / Windows Folder Browser) connects directly to your local baby photo/video folder and illuminates the entire calendar automatically.
+- **Midnight 00:00 Automatic Daily Curation & Baby-Tone Captions**: The installer registers a native daily scheduler (macOS `launchd` / Windows Task Scheduler) that scans newly synced local media every night at `00:00`, deduplicates burst shots by sharpness/brightness/dHash, selects one highlight per new day, and writes a gentle first-person baby-tone note—never modifying original files and never overwriting manually edited notes.
 
 ---
 
-## 一键安装（macOS / Windows）
+## One-Command Installation (macOS & Windows)
 
-### 方式 A：直接交给任意 AI Agent 工具一句话安装
-支持 **Claude Code / Codex / Antigravity / WorkBuddy / DSH / Doubao Work** 等平台，详见 [`AGENT_INSTALL.md`](./AGENT_INSTALL.md)：
+### Option A: Paste One Sentence into Any AI Agent
+Works seamlessly with **Claude Code, OpenAI Codex, Antigravity, WorkBuddy, DSH, and Doubao Work** (see [`AGENT_INSTALL.md`](./AGENT_INSTALL.md) for both English & Chinese prompts):
 
-- **macOS 用户直接复制给 AI Agent**：
-  > 请帮我在当前 Mac 上安装并启动 `https://github.com/nealliu89/time-machine` 到 `~/BabyTimeMachine`：运行 `bash installers/install-mac.sh` 生成桌面和应用程序目录的 `Baby Time Machine.app` 图标、配置每晚 00:00 自动精选更新的 `launchd` 定时任务，并自动打开页面让我选择存放宝宝照片的文件夹。
+- **macOS (copy & paste to your AI Agent)**:
+  > Please install and launch `https://github.com/nealliu89/baby-time-machine` into `~/BabyTimeMachine` on my Mac: run `bash installers/install-mac.sh` to create the `Baby Time Machine.app` icon in Applications and on the Desktop, register the midnight `00:00` `launchd` auto-update job, and open the browser so I can pick my baby's photo folder.
 
-- **Windows 用户直接复制给 AI Agent**：
-  > 请帮我在当前 Windows 电脑上安装并启动 `https://github.com/nealliu89/time-machine` 到 `%USERPROFILE%\BabyTimeMachine`：运行 `powershell -ExecutionPolicy Bypass -File installers\install-win.ps1` 创建带图标的桌面快捷方式 `Baby Time Machine`、注册每晚 00:00 自动精选更新的 Windows 计划任务，并自动打开页面让我选择存放宝宝照片的文件夹。
+- **Windows (copy & paste to your AI Agent)**:
+  > Please install and launch `https://github.com/nealliu89/baby-time-machine` into `%USERPROFILE%\BabyTimeMachine` on my Windows PC: run `powershell -ExecutionPolicy Bypass -File installers\install-win.ps1` to create the `Baby Time Machine` Desktop shortcut with its custom icon, register the midnight `00:00` Windows Scheduled Task, and open the browser so I can pick my baby's photo folder.
 
-### 方式 B：终端一句命令安装
+### Option B: Direct Terminal One-Liner
 
-**macOS（打开「终端」粘贴回车）：**
+**macOS (Terminal):**
 ```bash
-curl -fsSL https://raw.githubusercontent.com/nealliu89/time-machine/main/installers/install-mac.sh | bash
+curl -fsSL https://raw.githubusercontent.com/nealliu89/baby-time-machine/main/installers/install-mac.sh | bash
 ```
 
-**Windows（打开 PowerShell 粘贴回车）：**
+**Windows (PowerShell):**
 ```powershell
-irm https://raw.githubusercontent.com/nealliu89/time-machine/main/installers/install-win.ps1 | iex
+irm https://raw.githubusercontent.com/nealliu89/baby-time-machine/main/installers/install-win.ps1 | iex
 ```
 
-安装完成后会自动打开浏览器 `http://127.0.0.1:3001/`，在首次引导卡片中点击 **「选择文件夹」** 选中你的宝宝照片文件夹，即刻点亮 **Baby Time Machine**！
+Once installed, `http://127.0.0.1:3001/` opens automatically—click **"选择文件夹" (Choose Folder)** in the welcome card to connect your local baby photo folder!
 
 ---
 
-## 照片文件夹归档规则（自动识别，无需重命名）
+## Folder Organization Rules (Zero Renaming Required)
 
-只需把照片与视频放在你电脑上的任意本地文件夹即可，后台支持三种方式混用：
-1. **按日期建子文件夹**：例如 `2026-12-24/01.jpg`、`2026/12/24/clip.mp4`
-2. **文件名包含日期**：例如 `2026-12-24_公园.jpg`、`IMG_20261224_153012.mp4`
-3. **普通文件名**：例如 `IMG_1234.JPG`，后台自动读取文件的拍摄/创建时间归入对应日期。
+Point Baby Time Machine to any local folder on your computer. It automatically matches dates using any mix of:
+1. **Date-named subfolders**: e.g. `2026-12-24/01.jpg`, `2026/12/24/clip.mp4`
+2. **Dates in filenames**: e.g. `2026-12-24_park.jpg`, `IMG_20261224_153012.mp4`
+3. **Plain filenames**: e.g. `IMG_1234.JPG` (falls back automatically to file creation/modification date)
 
-支持格式：
-- 照片：`.jpg` / `.jpeg` / `.png` / `.webp` / `.gif` / `.avif`（HEIC/HEIF 精选时自动跳过，避免非 Safari 浏览器黑屏）
-- 视频：`.mp4` / `.mov` / `.webm` / `.m4v`（支持 HTTP `Range` 分片流式拖动播放）
-
----
-
-## 每晚 00:00 自动精选与宝宝语气留言
-
-安装器已自动注册每晚 `00:00` 定时任务：
-- **开箱即用（零 API Key）**：自动扫描新同步到本地的素材，按清晰度 / 亮度 / dHash 连拍去重选出每日最佳 1 张照片或视频，并配上温柔不虚构的宝宝第一人称留言。
-- **可选 AI 看图精修留言**：在环境变量中配置任意 OpenAI 兼容视觉接口（`TIME_MACHINE_AI_API_KEY`、`TIME_MACHINE_AI_BASE_URL`、`TIME_MACHINE_AI_MODEL`），即可自动看图写更贴合画面的宝宝语气留言；或让你的 AI Agent 按 [`curation/DAILY_AUTOMATION.md`](./curation/DAILY_AUTOMATION.md) 手册执行精细看图挑片。
-- **手动微调优先**：随时可以在网页的右侧弹窗里翻看当天全部照片/视频、点右上角 `☆ 设为封面` 切换日历格照片，或在下方留言板亲手改写留言——自动任务永远不会覆盖你手动写过的留言。
+Supported formats:
+- **Photos**: `.jpg`, `.jpeg`, `.png`, `.webp`, `.gif`, `.avif` (HEIC/HEIF skipped during auto-curation for universal browser playback)
+- **Videos**: `.mp4`, `.mov`, `.webm`, `.m4v` (full HTTP `Range` streaming & smooth scrubbing)
 
 ---
 
-## 项目目录结构（源码 + 免编译预构建一体化）
+## Midnight 00:00 Auto-Curation & Baby-Tone Notes
+
+- **Works Out of the Box (Zero API Keys)**: Scans newly added photos/videos every night at `00:00`, filters blurry/duplicate bursts, picks 1 highlight per new day, and adds a warm, non-fabricating first-person baby-tone note.
+- **Optional Vision AI Enhancement**: Set `TIME_MACHINE_AI_API_KEY` (with optional `TIME_MACHINE_AI_BASE_URL` and `TIME_MACHINE_AI_MODEL` for any OpenAI-compatible vision API) to generate image-grounded baby-tone captions automatically, or let your AI Agent follow [`curation/DAILY_AUTOMATION.md`](./curation/DAILY_AUTOMATION.md).
+- **Manual Control Always Wins**: Click any date to browse all items of that day, click `☆ 设为封面` to pick your favorite calendar cover photo, or edit the one-line message directly—automated jobs never overwrite your manual messages.
+
+---
+
+## Repository Structure
 
 ```text
 baby-time-machine/
-├── assets/icon/                # 苹果扁平风主图标 (.png / .icns / .ico)
-├── docs/previews/              # 虚拟宝宝预览图与交互动效 GIF
-├── public/icons/               # 网页图标与 SVG 矢量徽标
-├── src/                        # 完整前端 Vite 源码（3D 日历、年视图、神经连线、12 引擎、首次引导）
-├── dist/                       # 预构建静态产物（普通用户免 npm install 直接运行）
+├── assets/icon/                # Apple flat squircle app icons (.png / .icns / .ico)
+├── docs/previews/              # Virtual-baby preview screenshots & interaction GIF
+├── public/icons/               # Web favicons & vector SVG mark
+├── src/                        # Full Vite frontend source (3D desk, Year View, neural links, 12 FX, setup modal)
+├── dist/                       # Pre-built production bundle (end-users need zero npm install)
 ├── server/
-│   ├── index.js                # 零依赖 Node.js 媒体服务（异步索引、ETag、视频 Range、系统文件夹选框、00:00 调度）
-│   ├── daily-trigger.js        # 午夜定时触发入口
-│   ├── config.example.json     # 配置文件模板（真实 config.json 不入库）
-│   └── data/                   # metadata.json 运行数据目录（不入库）
-├── curation/                   # Python 增量扫描、缩略图、连拍去重评分与自动精选流水线
-├── installers/                 # macOS / Windows 一键安装与安全升级脚本
-├── scripts/                    # 跨平台静默启动、定时任务与局域网授权脚本
-├── AGENT_INSTALL.md            # 各大 AI Agent 平台一句话安装指南
-└── .github/workflows/ci.yml    # GitHub Actions 自动构建、语法校验与隐私守卫
+│   ├── index.js                # Zero-dependency Node.js server (async indexer, ETag, Range video, native folder picker, 00:00 scheduler)
+│   ├── daily-trigger.js        # Standalone midnight trigger entry
+│   ├── config.example.json     # Clean config template (real config.json is gitignored)
+│   └── data/                   # Local metadata.json storage (gitignored)
+├── curation/                   # Python incremental scanner, thumbnails, dHash deduplication & auto-daily pipeline
+├── installers/                 # macOS & Windows one-command installers & safe updaters
+├── scripts/                    # Cross-platform silent launchers, daily runners & optional LAN firewall helper
+├── README.zh-CN.md             # Complete Simplified Chinese README (简体中文文档)
+├── AGENT_INSTALL.md            # Bilingual AI Agent one-sentence install guide
+└── .github/workflows/ci.yml    # Automated build, syntax & privacy guard CI
 ```
 
 ---
 
-## 后续迭代升级与二次开发
+## Upgrading & Development
 
-### 用户安全升级（保留个人照片、配置与所有留言）
-- **macOS**：`bash ~/BabyTimeMachine/installers/update-mac.sh`
-- **Windows**：`powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\BabyTimeMachine\installers\update-win.ps1"`
+### Safe Upgrade (Preserves Your Photos, Config & Messages)
+- **macOS**: `bash ~/BabyTimeMachine/installers/update-mac.sh`
+- **Windows**: `powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\BabyTimeMachine\installers\update-win.ps1"`
 
-### 开发者本地调试与发版
+### Local Frontend Development
 ```bash
 npm install
-npm run server   # 启动本地 API 服务 (http://127.0.0.1:3001)
-npm run dev      # 启动 Vite 热更新开发服务器 (http://localhost:5173)
-npm run build    # 构建最新 dist/ 产物（提交到仓库即可让所有用户免编译升级）
+npm run server   # Start local API server (http://127.0.0.1:3001)
+npm run dev      # Start Vite HMR dev server (http://localhost:5173)
+npm run build    # Rebuild dist/ for zero-install distribution
 ```
 
 ---
 
-## 局域网手机访问（可选）
+## Optional LAN / Phone Access
 
-默认仅本机 `127.0.0.1` 可访问。若想让同一 Wi-Fi 下的手机也能打开时光机：
-1. 将 `server/config.json` 中的 `"host"` 改为 `"0.0.0.0"` 并重启服务。
-2. Windows 如需放行局域网端口，可以管理员权限运行 `scripts/allow-lan-firewall-win.ps1`。
-3. 手机浏览器访问电脑局域网地址 `http://<电脑局域网IP>:3001/` 即可体验移动端自适应界面。
+By default the server binds to `127.0.0.1` (local computer only). To browse from a phone on the same Wi-Fi:
+1. Set `"host": "0.0.0.0"` in `server/config.json` and restart Baby Time Machine.
+2. On Windows, optionally run `scripts/allow-lan-firewall-win.ps1` as Administrator to allow local-subnet TCP 3001.
+3. Open `http://<your-computer-lan-ip>:3001/` on your phone browser.
 
 ---
 
-## 隐私与开源安全承诺
+## Privacy & License
 
-本仓库仅包含程序框架、空模板及虚拟插画预览图，**绝不含任何真实个人照片、视频、缩略图、留言或本机绝对路径**。`.gitignore` 与 `.github/workflows/ci.yml` 均内置隐私守卫规则，确保运行数据始终只留在用户自己的电脑硬盘上。
+Released under the [MIT License](./LICENSE). This repository contains only the application framework, empty templates, and virtual cartoon preview artwork—**zero personal photos, videos, messages, or local paths**. Automated `.gitignore` rules and GitHub Actions CI checks guard against accidental private commits.

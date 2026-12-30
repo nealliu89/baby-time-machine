@@ -2,13 +2,13 @@
 # ============================================================================
 # Baby Time Machine - 宝宝时光机 · macOS 一键安装脚本
 # 用法：
-#   curl -fsSL https://raw.githubusercontent.com/<nealliu89>/time-machine/main/installers/install-mac.sh | bash
+#   curl -fsSL https://raw.githubusercontent.com/nealliu89/baby-time-machine/main/installers/install-mac.sh | bash
 # 或在仓库目录内直接运行：
 #   bash installers/install-mac.sh
 # ============================================================================
 set -euo pipefail
 
-REPO_URL="${TM_REPO_URL:-https://github.com/nealliu89/time-machine.git}"
+REPO_URL="${TM_REPO_URL:-https://github.com/nealliu89/baby-time-machine.git}"
 INSTALL_DIR="${TM_INSTALL_DIR:-${HOME}/BabyTimeMachine}"
 APP_NAME="Baby Time Machine.app"
 APP_DIR="${HOME}/Applications/${APP_NAME}"
